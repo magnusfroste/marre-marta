@@ -430,3 +430,8 @@ body { overflow: hidden; }
   color: #8a8177;
   text-align: center;
 }
+
+/* Kort rad i sidfoten + fullständiga licenser i hopfälld rad */
+.rost-attribution p { margin: 0; }
+.rost-attribution .rost-licens { margin-top: 2px; }
+.rost-attribution summary { cursor: pointer; }
