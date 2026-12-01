@@ -64,6 +64,7 @@ body { overflow: hidden; }
 
 /* ---------- HUD ---------- */
 #hud {
+  padding-left: calc(76px + env(safe-area-inset-left));
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
