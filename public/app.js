@@ -256,6 +256,7 @@
 
   /* ---------- nivå ------------------------------------------------------ */
   function startaNiva(nr) {
+    try { window.skolappar?.event('round_start'); window.skolappar?.event('level', nr + 1); } catch (e) { }
     const n = NIVÅER[Math.min(nr, NIVÅER.length - 1)];
     S.niva = nr;
     S.oreda = 0;
@@ -356,6 +357,7 @@
 
   function klartNiva() {
     S.lage = 'klart';
+    try { window.skolappar?.event('round_done', 100); } catch (e) { }   // a level is done when every gift is built
     const sista = S.niva >= NIVÅER.length - 1;
     sag('Alla julklappar är byggda! Vilken insats!');
     el.klart.hidden = false;
