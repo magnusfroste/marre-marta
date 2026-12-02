@@ -157,9 +157,14 @@
     bus: () => { ton(330, 0.16, 'sawtooth', 0.05); ton(247, 0.22, 'sawtooth', 0.05, 0.14); },
   };
 
-  function sag(text) {
+  /* a line never cuts off the one being said: it waits for it to end. A line that is only true for
+     a moment (bara: 'omTyst') is left out when another line is being said. */
+  function sag(text, bara) {
     if (!S.rost || !text) return;
-    try { if (window.__rost && window.__rost(text, true)) return; } catch (e) { }
+    try {
+      const r = bara === 'omTyst' ? window.__rostOmTyst : window.__rostEfter;
+      if (r ? r(text) : window.__rost && window.__rost(text, true)) return;
+    } catch (e) { }
     console.warn('saknar mp3:', text);
   }
 
@@ -810,7 +815,7 @@
     if (sak) plocka(sak);
     if (arKudde(x, y) && S.skydd <= 0) {
       S.skydd = 6;
-      sag('Kuddhörnan! Nu ser fröknarna dig inte.');
+      sag('Kuddhörnan! Nu ser fröknarna dig inte.', 'omTyst');
       ritaHUD();
     }
     return true;
@@ -860,7 +865,7 @@
       f.jagad = 7;
       f.arg = 2.5;
       ljud.bus();
-      sag({ Marta: 'Marta ser dig!', Ulla: 'Ulla ser dig!', Britt: 'Britt ser dig!' }[f.namn]);
+      sag({ Marta: 'Marta ser dig!', Ulla: 'Ulla ser dig!', Britt: 'Britt ser dig!' }[f.namn], 'omTyst');
       return;
     }
     const punkt = RUNDA[f.nasta % RUNDA.length];
