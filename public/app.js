@@ -519,36 +519,54 @@
     if (s.slag === 'kloss') {
       runda(cx - r, cy - r, r * 2, r * 2, t * 0.06);
       ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.35)';
-      runda(cx - r * 0.6, cy - r * 0.6, r * 0.5, r * 0.5, t * 0.03);
-      ctx.fill();
+      // a toy block with a letter on it
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 ' + Math.round(r * 1.3) + 'px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('A', cx, cy + r * 0.08);
     } else if (s.slag === 'krita') {
+      // a crayon lying aslant: a paper band and a pointed tip
+      ctx.translate(cx, cy);
+      ctx.rotate(-0.7);
+      runda(-r * 1.05, -r * 0.3, r * 1.55, r * 0.6, r * 0.12);
+      ctx.fill();
       ctx.beginPath();
-      ctx.moveTo(cx - r * 0.5, cy - r);
-      ctx.lineTo(cx + r * 0.5, cy - r);
-      ctx.lineTo(cx + r * 0.25, cy + r);
-      ctx.lineTo(cx - r * 0.25, cy + r);
+      ctx.moveTo(r * 0.5, -r * 0.3);
+      ctx.lineTo(r * 1.1, 0);
+      ctx.lineTo(r * 0.5, r * 0.3);
       ctx.closePath();
       ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      ctx.fillRect(-r * 0.6, -r * 0.3, r * 0.75, r * 0.6);
+      ctx.fillStyle = farg;
+      ctx.fillRect(-r * 0.6, -r * 0.06, r * 0.75, r * 0.12);
     } else if (s.slag === 'mugg') {
-      ctx.beginPath();
-      ctx.arc(cx, cy, r * 0.8, 0, 6.3);
-      ctx.fill();
+      // a mug from the side, with its handle
       ctx.strokeStyle = farg;
-      ctx.lineWidth = t * 0.07;
+      ctx.lineWidth = t * 0.06;
       ctx.beginPath();
-      ctx.arc(cx + r * 0.85, cy, r * 0.45, -1.2, 1.2);
+      ctx.arc(cx + r * 0.62, cy, r * 0.42, -1.4, 1.4);
       ctx.stroke();
+      runda(cx - r * 0.75, cy - r * 0.8, r * 1.4, r * 1.6, r * 0.2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.35)';
+      ctx.fillRect(cx - r * 0.75, cy - r * 0.62, r * 1.4, r * 0.16);
     } else if (s.slag === 'strumpa') {
       runda(cx - r * 0.55, cy - r, r * 1.1, r * 1.7, r * 0.3);
       ctx.fill();
       runda(cx - r * 0.55, cy + r * 0.5, r * 1.7, r * 0.8, r * 0.35);
       ctx.fill();
     } else if (s.slag === 'bok') {
+      // a closed book: cover, the white page edges and a darker spine
       runda(cx - r, cy - r * 0.8, r * 2, r * 1.6, t * 0.05);
       ctx.fill();
+      ctx.fillStyle = '#fbf7ef';
+      ctx.fillRect(cx + r * 0.55, cy - r * 0.65, r * 0.32, r * 1.3);
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.fillRect(cx - r, cy - r * 0.8, r * 0.32, r * 1.6);
       ctx.fillStyle = 'rgba(255,255,255,0.6)';
-      ctx.fillRect(cx - r * 0.08, cy - r * 0.7, r * 0.16, r * 1.4);
+      ctx.fillRect(cx - r * 0.45, cy - r * 0.35, r * 0.8, r * 0.16);
     } else {
       ctx.beginPath();
       ctx.arc(cx, cy, r * 0.85, 0, 6.3);
