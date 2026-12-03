@@ -402,7 +402,8 @@ body { overflow: hidden; }
 /* ---------- mobil & porträtt ---------- */
 @media (max-width: 720px), (max-height: 560px) {
   #spelet { padding: 6px 8px 8px; gap: 4px; }
-  #hud { grid-template-columns: auto 1fr; grid-template-areas: 'v h' 'r r'; gap: 6px; }
+  #hud { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'v h' 'r r'; gap: 6px; }
+  #hud > * { min-width: 0; }
   .hud-vanster { grid-area: v; }
   .hud-hoger { grid-area: h; justify-content: flex-end; }
   #recept { grid-area: r; justify-content: flex-start; overflow-x: auto; }
@@ -416,6 +417,14 @@ body { overflow: hidden; }
 
 @media (max-height: 460px) {
   .oreda-marke span { display: none; }
+}
+
+/* a phone held upright: the HUD has to fit beside Skolappar's corner */
+@media (max-width: 440px) {
+  .oreda-marke > span:first-child { display: none; }
+  .oreda { width: 48px; }
+  .hud-vanster, .hud-hoger { gap: 5px; }
+  .marke { padding: 5px 8px 5px 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
